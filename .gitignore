@@ -103,3 +103,10 @@ coverage/
 # yarn.lock
 
 # pnpm-lock.yaml
+
+# Promo video: local reference only (46 MB), never committed or deployed
+*.mp4
+
+# Local tool state
+.omc/
+.claude/

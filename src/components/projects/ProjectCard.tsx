@@ -2,6 +2,7 @@ import { ArrowUpRight, ExternalLink } from 'lucide-react';
 import type { MouseEvent } from 'react';
 import type { Project } from '../../types/portfolio';
 import { StatusIndicator } from '../ui/StatusIndicator';
+import { ArchitecturePipeline } from './ArchitecturePipeline';
 import { TechnologyBadge } from '../ui/TechnologyBadge';
 
 type ProjectCardProps = {
@@ -26,9 +27,10 @@ export function ProjectCard({ project, category, labels, onViewDetails }: Projec
     <article
       aria-labelledby={titleId}
       className="project-card surface-card flex h-full min-w-0 flex-col overflow-hidden p-0"
+      data-reveal=""
       data-project-card={project.id}
       data-project-id={project.id}
-      data-project-priority={project.priority}
+      data-project-category={project.category}
     >
       <div className="border-b border-slate-200/80 bg-slate-100/55 px-5 py-4 dark:border-slate-800 dark:bg-slate-950/45 sm:px-6">
         <div className="flex items-center justify-between gap-3">
@@ -49,6 +51,10 @@ export function ProjectCard({ project, category, labels, onViewDetails }: Projec
             {project.problem}
           </p>
         </div>
+
+        {project.architecture.includes('→') && (
+          <div className="mt-5"><ArchitecturePipeline architecture={project.architecture} compact /></div>
+        )}
 
         <div role="group" aria-label={labels.technologies} className="mt-6 flex flex-wrap gap-2">
           {visibleTechnologies.map((technology) => (

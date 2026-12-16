@@ -108,25 +108,25 @@ describe('project carousel interactions', () => {
     const progress = document.querySelector('[aria-label="Project progress"]');
     expect(previous?.disabled).toBe(true);
     expect(next?.disabled).toBe(false);
-    expect(progress?.textContent).toContain('01 / 16');
+    expect(progress?.textContent).toContain('01 / 15');
 
-    for (let index = 1; index < 16; index += 1) {
+    for (let index = 1; index < 15; index += 1) {
       await act(async () => next?.click());
     }
 
-    expect(progress?.textContent).toContain('16 / 16');
+    expect(progress?.textContent).toContain('15 / 15');
     expect(previous?.disabled).toBe(false);
     expect(next?.disabled).toBe(true);
     expect(scrollTo).toHaveBeenLastCalledWith(expect.objectContaining({ behavior: 'smooth' }));
 
     carousel.scrollLeft = 5 * 300;
     await act(async () => carousel.dispatchEvent(new Event('scroll', { bubbles: true })));
-    expect(progress?.textContent).toContain('06 / 16');
+    expect(progress?.textContent).toContain('06 / 15');
     expect(next?.disabled).toBe(false);
 
     carousel.scrollLeft = 0;
     await act(async () => carousel.dispatchEvent(new Event('scroll', { bubbles: true })));
-    expect(progress?.textContent).toContain('01 / 16');
+    expect(progress?.textContent).toContain('01 / 15');
     expect(previous?.disabled).toBe(true);
   });
 
@@ -148,7 +148,7 @@ describe('project carousel interactions', () => {
 describe('project details dialog interactions', () => {
   it('traps focus, closes with Escape and restores the page state and trigger focus', async () => {
     await renderProjects();
-    const trigger = document.querySelector<HTMLButtonElement>('[data-project-card="z-ai-voice-email"] button[aria-haspopup="dialog"]');
+    const trigger = document.querySelector<HTMLButtonElement>('[data-project-card="meat-halal"] button[aria-haspopup="dialog"]');
     expect(trigger).not.toBeNull();
     if (!trigger) return;
 

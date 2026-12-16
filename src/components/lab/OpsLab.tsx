@@ -178,7 +178,7 @@ export function OpsLab({ portfolio, language, onContactClick }: OpsLabProps) {
   return (
     <Section id="lab" className="scroll-mt-20 px-4 py-24 sm:px-6 lg:px-8" threshold={0.05}>
       <div className="mx-auto max-w-7xl">
-        <SectionHeader eyebrow={`06 / ${labels.lab}`} title={labels.labTitle} description={labels.labIntro} />
+        <SectionHeader eyebrow={`05 / ${labels.lab}`} title={labels.labTitle} description={labels.labIntro} />
 
         <div className="mt-10 grid items-start gap-5 lg:grid-cols-[21rem_minmax(0,1fr)]">
           <SurfaceCard as="aside" aria-label={labels.labObjectives} data-lab-panel className="p-5 sm:p-6 lg:sticky lg:top-24">
@@ -215,7 +215,7 @@ export function OpsLab({ portfolio, language, onContactClick }: OpsLabProps) {
                 </dl>
                 <div className="mt-5 grid gap-2">
                   <button type="button" onClick={onContactClick} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-brand-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-800"><MessageSquare aria-hidden="true" className="h-4 w-4" />{labels.labContactCta}</button>
-                  <a href={portfolio.resumes.primary.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold dark:border-slate-700"><BookOpen aria-hidden="true" className="h-4 w-4" />{labels.downloadResume}</a>
+                  <a href={portfolio.resumes.current} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold dark:border-slate-700"><BookOpen aria-hidden="true" className="h-4 w-4" />{labels.downloadResume}</a>
                   <button type="button" onClick={() => execute('reset')} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-slate-600 hover:text-brand-700 dark:text-slate-400 dark:hover:text-brand-400"><RotateCcw aria-hidden="true" className="h-4 w-4" />{labels.labPlayAgain}</button>
                 </div>
               </div>

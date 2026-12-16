@@ -104,7 +104,7 @@ export function Experience({ experiences, labels }: ExperienceProps) {
   return (
     <Section id="experience" className="scroll-mt-20 px-4 py-24 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl">
-        <SectionHeader eyebrow={`03 / ${labels.experience}`} title={labels.experience} />
+        <SectionHeader eyebrow={`02 / ${labels.experience}`} title={labels.experience} />
         <ol className="relative mt-12 space-y-7 before:absolute before:bottom-5 before:left-[0.4375rem] before:top-5 before:w-px before:bg-slate-200 dark:before:bg-slate-800 sm:before:left-[8.45rem]">
           {experiences.map((experience, index) => (
             <ExperienceItem key={experience.id} experience={experience} index={index} labels={labels} />

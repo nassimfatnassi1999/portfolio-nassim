@@ -1,7 +1,8 @@
-import { ArrowRight, ExternalLink, X } from 'lucide-react';
+import { ExternalLink, X } from 'lucide-react';
 import { useEffect, useRef, type MouseEvent, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import type { Project } from '../../types/portfolio';
+import { ArchitecturePipeline } from './ArchitecturePipeline';
 import { StatusIndicator } from '../ui/StatusIndicator';
 import { TechnologyBadge } from '../ui/TechnologyBadge';
 
@@ -30,39 +31,6 @@ function DialogSection({ title, children }: { title: string; children: ReactNode
       </h3>
       <div className="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300 sm:text-base">{children}</div>
     </section>
-  );
-}
-
-function ArchitectureBlock({ architecture }: { architecture: string }) {
-  if (!architecture.includes('→')) {
-    return (
-      <div
-        className="rounded-xl border border-sky-500/20 bg-sky-500/[0.06] p-4 text-slate-700 dark:text-slate-300"
-        data-architecture-kind="text"
-      >
-        {architecture}
-      </div>
-    );
-  }
-
-  const steps = architecture.split('→').map((step) => step.trim());
-
-  return (
-    <div
-      role="img"
-      aria-label={architecture}
-      className="flex flex-wrap items-center gap-2 rounded-xl border border-sky-500/20 bg-sky-500/[0.06] p-4"
-      data-architecture-kind="pipeline"
-    >
-      {steps.map((step, index) => (
-        <div key={`${step}-${index}`} className="contents">
-          <span className="rounded-lg border border-slate-200 bg-white/85 px-3 py-2 font-mono text-xs font-semibold text-slate-700 shadow-sm dark:border-slate-700 dark:bg-slate-900/85 dark:text-slate-200">
-            {step}
-          </span>
-          {index < steps.length - 1 && <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 text-brand-500" />}
-        </div>
-      ))}
-    </div>
   );
 }
 
@@ -174,7 +142,7 @@ export function ProjectDetailsDialog({ project, category, labels, returnFocusTo,
 
         <div className="space-y-7 px-5 py-7 sm:px-8 sm:py-8">
           <DialogSection title={labels.problem}><p>{project.problem}</p></DialogSection>
-          <DialogSection title={labels.architecture}><ArchitectureBlock architecture={project.architecture} /></DialogSection>
+          <DialogSection title={labels.architecture}><ArchitecturePipeline architecture={project.architecture} live /></DialogSection>
           <DialogSection title={labels.role}><p>{project.role}</p></DialogSection>
 
           {project.details.length > 0 && (

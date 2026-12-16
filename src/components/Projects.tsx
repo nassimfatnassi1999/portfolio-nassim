@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { Project, ProjectPriority } from '../types/portfolio';
+import type { Project, ProjectCategory } from '../types/portfolio';
 import { Section } from './Section';
 import { SectionHeader } from './ui/SectionHeader';
 import { ProjectCarousel } from './projects/ProjectCarousel';
@@ -10,10 +10,11 @@ type ProjectsProps = { projects: Project[]; labels: Record<string, string> };
 export function Projects({ projects, labels }: ProjectsProps) {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const returnFocusRef = useRef<HTMLButtonElement | null>(null);
-  const priorityLabels: Record<ProjectPriority, string> = {
-    infrastructure: labels.priorityInfrastructure,
-    mixed: labels.priorityMixed,
-    application: labels.priorityApplication,
+  const categoryLabels: Record<ProjectCategory, string> = {
+    professional: labels.categoryProfessional,
+    academic: labels.categoryAcademic,
+    freelance: labels.categoryFreelance,
+    personal: labels.categoryPersonal,
   };
 
   useEffect(() => {
@@ -37,14 +38,14 @@ export function Projects({ projects, labels }: ProjectsProps) {
         <ProjectCarousel
           projects={projects}
           labels={labels}
-          priorityLabels={priorityLabels}
+          categoryLabels={categoryLabels}
           onViewDetails={openProject}
         />
       </div>
       {selectedProject && (
         <ProjectDetailsDialog
           project={selectedProject}
-          category={priorityLabels[selectedProject.priority]}
+          category={categoryLabels[selectedProject.category]}
           labels={labels}
           returnFocusTo={returnFocusRef.current}
           onClose={closeProject}

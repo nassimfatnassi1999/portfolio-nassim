@@ -3,6 +3,7 @@ import type { LocalizedPortfolio } from '../types/portfolio';
 import { Section } from './Section';
 import { SectionHeader } from './ui/SectionHeader';
 import { SurfaceCard } from './ui/SurfaceCard';
+import { TechnologyBadge } from './ui/TechnologyBadge';
 
 export function About({ portfolio }: { portfolio: LocalizedPortfolio }) {
   return (
@@ -22,7 +23,7 @@ export function About({ portfolio }: { portfolio: LocalizedPortfolio }) {
             <div className="space-y-3 text-left text-sm text-gray-600 dark:text-gray-400">
               <p className="flex items-center gap-3"><MapPin aria-hidden="true" className="h-4 w-4 text-brand-500" /> {portfolio.identity.location}</p>
               <a href={portfolio.identity.phoneHref} className="flex items-center gap-3 transition-colors hover:text-brand-700 dark:hover:text-brand-400"><Phone aria-hidden="true" className="h-4 w-4 text-brand-500" /> {portfolio.identity.phoneDisplay}</a>
-              <p className="flex items-center gap-3"><Globe2 aria-hidden="true" className="h-4 w-4 text-brand-500" /> {portfolio.identity.languages}</p>
+              <p className="flex items-center gap-3"><Globe2 aria-hidden="true" className="h-4 w-4 shrink-0 text-brand-500" /><span><span className="sr-only">{portfolio.labels.languages}: </span>{portfolio.identity.languages}</span></p>
             </div>
           </SurfaceCard>
           <SurfaceCard className="mt-12 space-y-5 p-8 lg:col-span-2">
@@ -30,6 +31,10 @@ export function About({ portfolio }: { portfolio: LocalizedPortfolio }) {
             {portfolio.about.paragraphs.map((paragraph) => (
               <p key={paragraph} className="text-base leading-8 text-gray-600 dark:text-gray-300 sm:text-lg">{paragraph}</p>
             ))}
+            <h3 className="pt-2 font-mono text-xs uppercase tracking-[0.18em] text-gray-500">{portfolio.labels.interests}</h3>
+            <ul className="flex flex-wrap gap-2">
+              {portfolio.about.interests.map((interest) => <li key={interest}><TechnologyBadge>{interest}</TechnologyBadge></li>)}
+            </ul>
           </SurfaceCard>
         </div>
       </div>

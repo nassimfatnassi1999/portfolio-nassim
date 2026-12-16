@@ -2,179 +2,109 @@ import { describe, expect, it } from 'vitest';
 import { getPortfolio } from './portfolio';
 import { getTechnologyVisual } from './technologyVisuals';
 
-const experienceIds = [
-  'apprensur',
-  'devoteam',
-  'capgemini-engineering',
-  'bh-bank',
-  'tunisair-technics',
-];
-
+const experienceIds = ['bna-bank', 'apprensur', 'devoteam', 'capgemini-engineering', 'bh-bank', 'tunisair-technics'];
 const projectIds = [
-  'modern-cicd-architecture',
-  'openstack-cloud-infrastructure',
-  'azure-kafka-strimzi',
-  'automated-infrastructure-provisioning',
-  'zabbix-supervision',
-  'pfsense-network-security',
-  'apprensur-crm',
-  'geodetection-crm',
-  'stockini-erp',
-  'z-ai-voice-email',
-  'espreat-microservices',
-  'meat-halal',
-  'geodetectionreseaux',
-  'violences-hopital',
-  'job-tracker',
-  'hr-trainee-management',
+  'azure-kafka-strimzi', 'secure-linux-hosting', 'modern-cicd-architecture', 'openstack-cloud-infrastructure',
+  'automated-infrastructure-provisioning', 'zabbix-supervision', 'pfsense-network-security', 'geodetection-crm',
+  'stockini-erp', 'meat-halal', 'geodetectionreseaux', 'violences-hopital',
+  'espreat-microservices', 'job-tracker', 'hr-trainee-management',
+];
+const credlyUrls = [
+  'https://www.credly.com/badges/2b18119b-57a1-475c-8e5f-3f842ef0af07/public_url',
+  'https://www.credly.com/badges/b518bd52-eba0-4859-aaf7-d8d671686ea2/linked_in_profile',
 ];
 
 function collectStrings(value: unknown): string[] {
   if (typeof value === 'string') return [value];
   if (Array.isArray(value)) return value.flatMap(collectStrings);
-  if (value && typeof value === 'object') {
-    return Object.values(value).flatMap(collectStrings);
-  }
+  if (value && typeof value === 'object') return Object.values(value).flatMap(collectStrings);
   return [];
 }
 
-function ids(items: ReadonlyArray<{ id: string }>) {
-  return items.map((item) => item.id);
-}
+const ids = (items: ReadonlyArray<{ id: string }>) => items.map((item) => item.id);
 
-describe('unified portfolio content', () => {
-  it('preserves every inventoried record and link', () => {
+describe('portfolio content', () => {
+  it('lists the six experiences from most recent to oldest, BNA first', () => {
     const portfolio = getPortfolio('en');
-    const resumeUrls = [
-      portfolio.resumes.primary.url,
-      ...portfolio.resumes.alternates.map((resume) => resume.url),
-    ];
-    const projectUrls = portfolio.projects.flatMap((project) =>
-      project.links.map((link) => link.url),
-    );
-
-    expect(portfolio.experiences).toHaveLength(5);
-    expect(portfolio.projects).toHaveLength(16);
-    expect(portfolio.certifications).toHaveLength(1);
-    expect(portfolio.education).toHaveLength(2);
-    expect(resumeUrls).toEqual([
-      'https://drive.google.com/file/d/1-ql96PCwiaMvd_C-gh1tQtg7pnUA3oP3/view?usp=sharing',
-      'https://drive.google.com/file/d/1EIeWTHW6uGZp7pi7e_jrUL7u_rhMprKl/view?usp=sharing',
-      'https://drive.google.com/file/d/1PaKulB_WzUGrK1xBZYDj_qbF2CIT-HWs/view?usp=sharing',
-    ]);
-    expect(projectUrls).toEqual([
-      'https://drive.google.com/file/d/1Rg8uM8sDo7jywzyfcDDggqW36_TpAo6Z/view?usp=sharing',
-      'https://meat-halal.com',
-      'https://geodetectionreseaux.fr',
-      'https://violences-hopital.com',
-    ]);
-
-    const french = getPortfolio('fr');
-    expect([
-      french.resumes.primary.url,
-      ...french.resumes.alternates.map((resume) => resume.url),
-    ]).toEqual([
-      'https://drive.google.com/file/d/1ZFXNKsu356uliNQzl8TwX38s2NMGWoIz/view?usp=sharing',
-      'https://drive.google.com/file/d/1QpTlLhwKvXXG9Mdg0ZrUW4R1zBagLINC/view?usp=sharing',
-      'https://drive.google.com/file/d/1Bjby9RKXzV-Fff3ofmAxSEMOZrtjYmwE/view?usp=sharing',
-    ]);
+    expect(ids(portfolio.experiences)).toEqual(experienceIds);
+    expect(portfolio.experiences[0].period).toBe('Aug 2026 – Present');
+    expect(portfolio.experiences[1].period).toBe('Jan 2026 – Present');
   });
 
-  it('keeps English and French record IDs in parity', () => {
+  it('keeps unpublished BNA work out of the BNA experience', () => {
+    const bna = getPortfolio('en').experiences[0];
+    const published = [...bna.environment, ...bna.contributions].join(' ');
+    for (const internal of ['FlashSystem', 'Kubernetes', 'Jenkins', 'GitLab', 'Harbor', 'RAG', 'LLM']) {
+      expect(published).not.toContain(internal);
+    }
+  });
+
+  it('shows VMware then Aviatrix with their dates, badges and working Credly links', () => {
+    const [vmware, aviatrix] = getPortfolio('en').certifications;
+    expect(vmware.title).toBe('VMware Certified Professional - VMware vSphere Foundation Administrator');
+    expect(vmware.exam).toBe('2V0-16.25');
+    expect(vmware.issued).toBe('Dec 2, 2026');
+    expect(vmware.expires).toBe('Dec 2, 2029');
+    expect(aviatrix.title).toBe('MultiCloud Network Associate (MCNA)');
+    expect(aviatrix.issued).toBe('Sep 20, 2025');
+    expect([vmware.badge, aviatrix.badge]).toEqual(['/badges/vmware-vcp-vvf-admin.webp', '/badges/aviatrix-ace-associate.webp']);
+    expect([vmware.url, aviatrix.url]).toEqual(credlyUrls);
+  });
+
+  it('presents the fifteen projects, each with a known category', () => {
+    const projects = getPortfolio('en').projects;
+    expect(ids(projects)).toEqual(projectIds);
+    expect(projects.slice(0, 4).map((project) => project.category)).toEqual(['professional', 'professional', 'academic', 'academic']);
+    for (const project of projects) expect(['professional', 'academic', 'freelance', 'personal']).toContain(project.category);
+  });
+
+  it('offers the Cloud & DevOps résumé in both languages and picks the one matching the UI', () => {
+    const english = getPortfolio('en').resumes;
+    const french = getPortfolio('fr').resumes;
+    expect(english.current).toBe(english.en);
+    expect(french.current).toBe(french.fr);
+    expect(english.en).not.toBe(english.fr);
+  });
+
+  it('keeps English and French records in parity with no blank copy', () => {
     const english = getPortfolio('en');
     const french = getPortfolio('fr');
-
-    expect(ids(english.experiences)).toEqual(experienceIds);
-    expect(ids(french.experiences)).toEqual(experienceIds);
-    expect(ids(english.projects)).toEqual(projectIds);
-    expect(ids(french.projects)).toEqual(projectIds);
-    expect(ids(english.expertise)).toEqual(ids(french.expertise));
-    expect(ids(english.technologyDomains)).toEqual(ids(french.technologyDomains));
-    expect(ids(english.certifications)).toEqual(ids(french.certifications));
-    expect(ids(english.education)).toEqual(ids(french.education));
-  });
-
-  it('contains no blank localized visitor copy', () => {
-    for (const locale of ['en', 'fr'] as const) {
-      const strings = collectStrings(getPortfolio(locale));
-      expect(strings.length).toBeGreaterThan(250);
-      expect(strings.filter((value) => value.trim() === '')).toEqual([]);
+    for (const key of ['experiences', 'projects', 'technologyDomains', 'certifications', 'education'] as const) {
+      expect(ids(french[key])).toEqual(ids(english[key]));
+    }
+    expect(Object.keys(french.labels)).toEqual(Object.keys(english.labels));
+    for (const portfolio of [english, french]) {
+      expect(collectStrings(portfolio).filter((value) => value.trim() === '')).toEqual([]);
     }
   });
 
-  it('keeps stable IDs unique within each collection', () => {
-    const portfolio = getPortfolio('en');
-    const collections = [
-      portfolio.expertise,
-      portfolio.technologyDomains,
-      portfolio.experiences,
-      portfolio.projects,
-      portfolio.certifications,
-      portfolio.education,
-    ];
-
-    for (const collection of collections) {
-      const collectionIds = ids(collection);
-      expect(new Set(collectionIds).size).toBe(collectionIds.length);
+  it('groups skills by domain, with no proficiency percentages', () => {
+    const domains = getPortfolio('en').technologyDomains;
+    expect(domains).toHaveLength(10);
+    for (const domain of domains) {
+      expect(domain.technologies.length).toBeGreaterThan(0);
+      expect(new Set(domain.technologies).size).toBe(domain.technologies.length);
     }
+    expect(collectStrings(domains).some((value) => /\d+\s?%/.test(value))).toBe(false);
   });
 
-  it('orders infrastructure evidence before application-only projects', () => {
-    const projects = getPortfolio('en').projects;
-    const priorities = projects.map((project) => project.priority);
-
-    expect(priorities).toEqual([
-      ...Array(8).fill('infrastructure'),
-      ...Array(6).fill('mixed'),
-      ...Array(2).fill('application'),
-    ]);
-  });
-
-  it('keeps expertise narratives separate from toolbox technologies', () => {
+  it('resolves a logo or monogram for every skill', () => {
     const portfolio = getPortfolio('en');
-
-    expect(portfolio.expertise).toHaveLength(4);
-    expect(
-      portfolio.expertise.every((item) => !('technologies' in item)),
-    ).toBe(true);
-    expect(portfolio.technologyDomains.length).toBeGreaterThanOrEqual(11);
-    expect(portfolio.technologyDomains.every((domain) => domain.technologies.length > 0)).toBe(true);
-  });
-
-  it('preserves the normalized technology allowlist from the content inventory', () => {
-    const technologies = getPortfolio('en').technologyDomains.flatMap((domain) => domain.technologies);
-    const inventoriedTechnologies = [
-      'Linux', 'RHEL', 'Ubuntu', 'Manjaro', 'Pop!_OS', 'Windows Server', 'AIX', 'SSH',
-      'LVM', 'RAID', 'NAS/SAN', 'NFS', 'FTP', 'SMB', 'Rsync', 'Veeam', 'Ceph', 'PM2',
-      'VMware', 'vSphere', 'ESXi', 'vCenter', 'KVM', 'Proxmox', 'VirtualBox',
-      'Azure', 'AWS', 'Google Cloud', 'OpenStack', 'AKS', 'Nova', 'Neutron', 'Keystone',
-      'Glance', 'Cinder', 'Swift', 'Heat', 'Horizon', 'Magnum', 'Docker', 'Docker Compose',
-      'Kubernetes', 'Helm', 'Harbor', 'Strimzi', 'Git', 'GitHub', 'GitLab CI/CD', 'Jenkins',
-      'Argo CD', 'Terraform', 'OpenTofu', 'Ansible', 'Bash', 'PowerShell', 'SonarCloud',
-      'SonarQube', 'Nexus', 'Trivy', 'Vault', 'Maven', 'Nginx', 'Tomcat', 'GlassFish',
-      'WebLogic', 'WebSphere', 'Spring Boot', '.NET', 'Laravel', 'Node.js', 'NestJS',
-      'Prometheus', 'Grafana', 'ELK', 'EFK', 'Loki', 'Promtail', 'Zabbix', 'TCP/IP',
-      'DNS', 'DHCP', 'HTTP/HTTPS', 'LAN/WAN', 'VLAN', 'VPN', 'OpenVPN', 'Firewall',
-      'NAT', 'ACL', 'Routers', 'Switches', 'pfSense', 'Snort IDS', 'DMZ', 'SSL/TLS',
-      'UFW', 'Fail2ban', 'Python', 'Java', 'Golang', 'C', 'C#', 'JavaScript', 'TypeScript',
-      'Dart', 'PHP', 'PostgreSQL', 'MySQL', 'Oracle Database', 'MongoDB', 'Redis', 'Isar',
-      'MinIO',
-    ];
-
-    expect(technologies).toEqual(expect.arrayContaining(inventoriedTechnologies));
-  });
-
-  it('assigns a concrete visual strategy to every toolbox technology', () => {
-    const technologies = getPortfolio('en').technologyDomains.flatMap((domain) => domain.technologies);
-    const unresolved = technologies.filter((technology) => {
+    const names = portfolio.technologyDomains.flatMap((domain) => domain.technologies);
+    const unresolved = names.filter((name) => {
       try {
-        getTechnologyVisual(technology);
+        getTechnologyVisual(name);
         return false;
       } catch {
         return true;
       }
     });
-
     expect(unresolved).toEqual([]);
+  });
+
+  it('only shows hero credential badges for certifications that exist', () => {
+    const portfolio = getPortfolio('en');
+    expect(portfolio.hero.certificationBadges).toEqual(['VMware Certified Professional', 'Aviatrix MultiCloud Network Associate']);
+    expect(portfolio.hero.skillBadges.join(' ')).not.toMatch(/certified|certification/i);
   });
 });

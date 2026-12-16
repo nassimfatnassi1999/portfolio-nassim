@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
-import { AppWindow, BookOpen, Languages, Menu, Moon, Sun, TerminalSquare, X } from 'lucide-react';
-import type { LocalizedPortfolio, Locale, UiStyle } from '../types/portfolio';
+import { BookOpen, Languages, Menu, Moon, Sun, X } from 'lucide-react';
+import type { LocalizedPortfolio, Locale } from '../types/portfolio';
 import { useActiveSection } from '../hooks/useActiveSection';
 import { RotatingInfraPath } from './RotatingInfraPath';
 
@@ -12,8 +12,6 @@ type NavBarProps = {
   toggleLanguage: () => void;
   dark: boolean;
   toggleTheme: () => void;
-  uiStyle: UiStyle;
-  toggleStyle: () => void;
   menuOpen: boolean;
   setMenuOpen: (open: boolean) => void;
 };
@@ -26,8 +24,6 @@ export function NavBar({
   toggleLanguage,
   dark,
   toggleTheme,
-  uiStyle,
-  toggleStyle,
   menuOpen,
   setMenuOpen,
 }: NavBarProps) {
@@ -74,21 +70,11 @@ export function NavBar({
         </div>
 
         <div data-nav-actions className="flex items-center gap-2 sm:gap-3">
-          <a href={portfolio.resumes.primary.url} target="_blank" rel="noopener noreferrer" className="hidden min-h-11 items-center gap-2 rounded-lg bg-brand-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-800 2xl:flex">
+          <a href={portfolio.resumes.current} target="_blank" rel="noopener noreferrer" className="hidden min-h-11 items-center gap-2 rounded-lg bg-brand-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-800 2xl:flex">
             <BookOpen aria-hidden="true" className="h-4 w-4" /> {portfolio.labels.resume}
           </a>
           <button onClick={toggleLanguage} className="flex min-h-11 items-center gap-1.5 rounded-lg bg-gray-100 px-3 py-2 text-sm font-semibold text-gray-700 dark:bg-gray-800 dark:text-gray-300" aria-label={portfolio.labels.language}>
             <Languages aria-hidden="true" className="h-4 w-4" /> {language === 'en' ? 'FR' : 'EN'}
-          </button>
-          <button
-            onClick={toggleStyle}
-            data-ui-style={uiStyle}
-            className="flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg bg-gray-100 px-3 py-2 font-mono text-xs font-semibold text-gray-700 dark:bg-gray-800 dark:text-gray-300"
-            aria-label={uiStyle === 'console' ? portfolio.labels.styleSysadmin : portfolio.labels.styleConsole}
-            title={uiStyle === 'console' ? portfolio.labels.styleSysadmin : portfolio.labels.styleConsole}
-          >
-            {uiStyle === 'console' ? <TerminalSquare aria-hidden="true" className="h-4 w-4" /> : <AppWindow aria-hidden="true" className="h-4 w-4" />}
-            <span aria-hidden="true" className="hidden sm:inline">{uiStyle === 'console' ? 'TTY' : 'GUI'}</span>
           </button>
           <button onClick={toggleTheme} className="flex min-h-11 min-w-11 items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-800" aria-label={dark ? portfolio.labels.useLightTheme : portfolio.labels.useDarkTheme}>
             {dark ? <Sun aria-hidden="true" className="h-5 w-5 text-amber-400" /> : <Moon aria-hidden="true" className="h-5 w-5" />}
@@ -112,7 +98,7 @@ export function NavBar({
               {item.label}
             </button>
           ))}
-          <a href={portfolio.resumes.primary.url} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center gap-2 rounded-lg px-4 py-2.5 font-semibold text-brand-700 dark:text-brand-400">
+          <a href={portfolio.resumes.current} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center gap-2 rounded-lg px-4 py-2.5 font-semibold text-brand-700 dark:text-brand-400">
             <BookOpen aria-hidden="true" className="h-4 w-4" /> {portfolio.labels.resume}
           </a>
         </div>

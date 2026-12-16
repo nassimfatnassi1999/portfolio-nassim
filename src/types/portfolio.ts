@@ -1,7 +1,6 @@
 export type Locale = 'en' | 'fr';
-export type UiStyle = 'console' | 'sysadmin';
 export type LocalizedText = Record<Locale, string>;
-export type ProjectPriority = 'infrastructure' | 'mixed' | 'application';
+export type ProjectCategory = 'professional' | 'academic' | 'freelance' | 'personal';
 export type CaseStudyOutcome =
   | { kind: 'result'; text: LocalizedText }
   | { kind: 'scope'; text: LocalizedText };
@@ -16,35 +15,11 @@ export interface LocalizedLink {
   url: string;
 }
 
-export interface ResumeSource {
-  id: string;
-  label: LocalizedText;
-  urls: Record<Locale, string>;
-}
-
-export interface LocalizedResume {
-  id: string;
-  label: string;
-  url: string;
-}
-
-export interface ResumeSet {
-  primary: LocalizedResume;
-  alternates: LocalizedResume[];
-}
-
-export interface ExpertiseSource {
-  id: string;
-  title: LocalizedText;
-  description: LocalizedText;
-  capabilities: LocalizedText[];
-}
-
-export interface LocalizedExpertise {
-  id: string;
-  title: string;
-  description: string;
-  capabilities: string[];
+/** One résumé per language; the site offers both and highlights the one matching the UI language. */
+export interface Resumes {
+  current: string;
+  en: string;
+  fr: string;
 }
 
 export interface TechnologyDomainSource {
@@ -83,7 +58,7 @@ export interface Experience {
 
 export interface ProjectSource {
   id: string;
-  priority: ProjectPriority;
+  category: ProjectCategory;
   status: LocalizedText;
   title: LocalizedText;
   subtitle: LocalizedText;
@@ -98,7 +73,7 @@ export interface ProjectSource {
 
 export interface Project {
   id: string;
-  priority: ProjectPriority;
+  category: ProjectCategory;
   status: string;
   title: string;
   subtitle: string;
@@ -115,18 +90,26 @@ export interface CertificationSource {
   id: string;
   title: string;
   provider: string;
-  date: LocalizedText;
-  verifyLabel: LocalizedText;
+  /** Official badge image served from /public/badges. */
+  badge: string;
+  exam?: string;
+  /** Only set when the issue date is confirmed. */
+  issued?: LocalizedText;
+  expires: LocalizedText;
   url: string;
+  skills: string[];
 }
 
 export interface Certification {
   id: string;
   title: string;
   provider: string;
-  date: string;
-  verifyLabel: string;
+  badge: string;
+  exam?: string;
+  issued?: string;
+  expires: string;
   url: string;
+  skills: string[];
 }
 
 export interface EducationSource {
@@ -135,7 +118,6 @@ export interface EducationSource {
   school: LocalizedText;
   period: LocalizedText;
   location: LocalizedText;
-  domains: LocalizedText[];
 }
 
 export interface Education {
@@ -144,7 +126,6 @@ export interface Education {
   school: string;
   period: string;
   location: string;
-  domains: string[];
 }
 
 export interface PortfolioSource {
@@ -152,6 +133,7 @@ export interface PortfolioSource {
     name: string;
     title: LocalizedText;
     shortTitle: LocalizedText;
+    headline: LocalizedText;
     description: LocalizedText;
     availability: LocalizedText;
     location: LocalizedText;
@@ -166,26 +148,27 @@ export interface PortfolioSource {
   navigation: Array<{ id: string; label: LocalizedText }>;
   hero: {
     disciplines: LocalizedText[];
+    /** Certification badges must match `certifications`; skill badges never imply a credential. */
+    certificationBadges: string[];
+    skillBadges: LocalizedText[];
     actions: {
       projects: LocalizedText;
-      infrastructure: LocalizedText;
       contact: LocalizedText;
       lab: LocalizedText;
     };
-    facts: Array<{ value: string; label: LocalizedText }>;
   };
   about: {
     heading: LocalizedText;
     profileLabel: LocalizedText;
     paragraphs: LocalizedText[];
+    interests: LocalizedText[];
   };
-  expertise: ExpertiseSource[];
   technologyDomains: TechnologyDomainSource[];
   experiences: ExperienceSource[];
   projects: ProjectSource[];
   certifications: CertificationSource[];
   education: EducationSource[];
-  resumes: ResumeSource[];
+  resumes: Record<Locale, string>;
   labels: Record<string, LocalizedText>;
   contact: {
     heading: LocalizedText;
@@ -200,6 +183,7 @@ export interface LocalizedPortfolio {
     name: string;
     title: string;
     shortTitle: string;
+    headline: string;
     description: string;
     availability: string;
     location: string;
@@ -214,17 +198,17 @@ export interface LocalizedPortfolio {
   navigation: Array<{ id: string; label: string }>;
   hero: {
     disciplines: string[];
-    actions: { projects: string; infrastructure: string; contact: string; lab: string };
-    facts: Array<{ value: string; label: string }>;
+    certificationBadges: string[];
+    skillBadges: string[];
+    actions: { projects: string; contact: string; lab: string };
   };
-  about: { heading: string; profileLabel: string; paragraphs: string[] };
-  expertise: LocalizedExpertise[];
+  about: { heading: string; profileLabel: string; paragraphs: string[]; interests: string[] };
   technologyDomains: TechnologyDomain[];
   experiences: Experience[];
   projects: Project[];
   certifications: Certification[];
   education: Education[];
-  resumes: ResumeSet;
+  resumes: Resumes;
   labels: Record<string, string>;
   contact: {
     heading: string;

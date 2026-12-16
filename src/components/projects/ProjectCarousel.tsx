@@ -1,13 +1,13 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
-import type { Project, ProjectPriority } from '../../types/portfolio';
+import type { Project, ProjectCategory } from '../../types/portfolio';
 import { ProjectCard } from './ProjectCard';
 
 type ProjectCarouselProps = {
   projects: Project[];
   labels: Record<string, string>;
-  priorityLabels: Record<ProjectPriority, string>;
+  categoryLabels: Record<ProjectCategory, string>;
   onViewDetails: (project: Project, trigger: HTMLButtonElement) => void;
 };
 
@@ -15,7 +15,7 @@ function formatProgress(value: number) {
   return String(value).padStart(2, '0');
 }
 
-export function ProjectCarousel({ projects, labels, priorityLabels, onViewDetails }: ProjectCarouselProps) {
+export function ProjectCarousel({ projects, labels, categoryLabels, onViewDetails }: ProjectCarouselProps) {
   const carouselRef = useRef<HTMLOListElement>(null);
   const animationFrameRef = useRef<number>();
   const reducedMotion = useReducedMotion();
@@ -117,7 +117,7 @@ export function ProjectCarousel({ projects, labels, priorityLabels, onViewDetail
           <li key={project.id} className="project-carousel-item">
             <ProjectCard
               project={project}
-              category={priorityLabels[project.priority]}
+              category={categoryLabels[project.category]}
               labels={labels}
               onViewDetails={onViewDetails}
             />

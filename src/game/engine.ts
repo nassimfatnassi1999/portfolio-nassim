@@ -443,7 +443,7 @@ function shellCommands(cmd: ParsedCommand, world: LabWorld, state: LabState, out
         '-----------------',
         'OS: Portfolio Linux x86_64',
         `Owner: ${portfolioSource.identity.name}`,
-        `Role: ${fr ? 'Cloud & DevOps · Admin Systèmes' : 'Cloud & DevOps · SysAdmin'}`,
+        `Role: ${portfolioSource.identity.title[fr ? 'fr' : 'en']}`,
         'Stack: Linux · K8s · Terraform · Azure',
         'Shell: bash 5.2 · Uptime: 412 days',
       ];
@@ -458,9 +458,8 @@ function shellCommands(cmd: ParsedCommand, world: LabWorld, state: LabState, out
       return true;
     case 'cv':
     case 'resume': {
-      const resume = portfolioSource.resumes[0];
       out.tr('Opening the résumé:', 'Ouverture du CV :', 'accent');
-      out.link(`  ${resume.label[out.locale]} ↗`, resume.urls[out.locale]);
+      out.link(`  ${portfolioSource.labels.downloadResume[out.locale]} ↗`, portfolioSource.resumes[out.locale]);
       return true;
     }
     case 'exit':
@@ -495,7 +494,7 @@ function shellCommands(cmd: ParsedCommand, world: LabWorld, state: LabState, out
       out.tr('Nice try. Root shells are disabled in this lab ;)', 'Bien essayé. Les shells root sont désactivés dans ce labo ;)', 'warn');
       return true;
     case 'git':
-      if (first === 'log') out.pre('a7c3e21 feat: add Ops Lab game and SysAdmin TTY style\n4af189a carousel projects\n5cbc9f4 add logos tools\nc41240b merge: unified infrastructure portfolio redesign', 'info');
+      if (first === 'log') out.pre('a7c3e21 feat: add Ops Lab game\n4af189a carousel projects\n5cbc9f4 add logos tools\nc41240b merge: unified infrastructure portfolio redesign', 'info');
       else if (first === 'status') out.say('On branch main\nnothing to commit, working tree clean');
       else out.tr('git: only `git log` and `git status` are wired up in this lab.', 'git : seuls `git log` et `git status` sont branchés dans ce labo.', 'muted');
       return true;

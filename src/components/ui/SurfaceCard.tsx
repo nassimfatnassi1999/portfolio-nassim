@@ -9,5 +9,5 @@ type SurfaceCardProps<T extends SurfaceElement = 'div'> = {
 
 export function SurfaceCard<T extends SurfaceElement = 'div'>({ as, children, className = '', ...props }: SurfaceCardProps<T>) {
   const Component = (as ?? 'div') as ElementType;
-  return <Component className={`surface-card ${className}`} {...props}>{children}</Component>;
+  return <Component data-reveal="" className={`surface-card ${className}`} {...props}>{children}</Component>;
 }
